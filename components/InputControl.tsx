@@ -1,0 +1,33 @@
+
+import React from 'react';
+
+interface InputControlProps {
+  label: string;
+  name: string;
+  value: string | number;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  type?: 'text' | 'number';
+}
+
+const InputControl: React.FC<InputControlProps> = ({ label, name, value, onChange, placeholder, type = 'number' }) => {
+  return (
+    <div className="flex flex-col">
+      <label htmlFor={name} className="mb-1.5 font-medium text-slate-700 text-sm">
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        step={type === 'number' ? 'any' : undefined}
+        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+      />
+    </div>
+  );
+};
+
+export default InputControl;

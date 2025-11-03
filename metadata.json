@@ -1,0 +1,5 @@
+{
+  "name": "Copy of CardioPredict AI",
+  "description": "A minimalist web application that uses AI to predict the likelihood of heart disease based on user-provided medical data. This tool is for informational purposes only and does not constitute medical advice.",
+  "requestFramePermissions": []
+}
